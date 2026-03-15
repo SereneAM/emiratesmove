@@ -14,6 +14,8 @@ export const metadata = {
     'expat UAE budget',
     'Sharjah cost of living',
     'Al Ain rent',
+    'Dubai vs Abu Dhabi',
+    'UAE relocation guide',
   ],
   openGraph: {
     title: 'UAE Relocation Calculator — Can You Afford to Move?',
@@ -40,6 +42,11 @@ export default function RootLayout({ children }) {
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
         <link rel="icon" href="/favicon.ico" />
+        {/* Fonts for article pages (Instrument Serif + DM Sans) */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
       </head>
       <body>{children}</body>
     </html>

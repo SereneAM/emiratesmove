@@ -1,0 +1,184 @@
+.sidebar {
+  position: sticky;
+  top: 80px;
+}
+
+.label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #8e8ea0;
+  margin-bottom: 14px;
+  padding-left: 10px;
+  font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ——— Card (shared) ——— */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #1a1a2e;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card:hover .thumbImg {
+  transform: scale(1.08);
+}
+
+/* ——— Disabled card (coming soon) ——— */
+.cardDisabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.cardDisabled:hover {
+  opacity: 0.85;
+}
+
+/* ——— Thumbnail ——— */
+.thumbWrap {
+  position: relative;
+  width: 68px;
+  height: 48px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #f0f0f6;
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+/* ——— Coming Soon badge on thumbnail ——— */
+.comingSoonBadge {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+/* ——— Tooltip ——— */
+.tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  background: #1a1a2e;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  font-family: 'Source Sans 3', sans-serif;
+  z-index: 10;
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: #1a1a2e;
+}
+
+/* ——— Card title ——— */
+.cardTitle {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #1a1a2e;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.cardTitleMuted {
+  color: #5a5a72;
+}
+
+/* ——— Mobile: horizontal scroll ——— */
+@media (max-width: 860px) {
+  .sidebar {
+    position: static;
+  }
+
+  .list {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 10px;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .list::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .list::-webkit-scrollbar-thumb {
+    background: #c4c4d4;
+    border-radius: 2px;
+  }
+
+  .card {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    min-width: 150px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    border: 1px solid #dddde6;
+  }
+
+  .thumbWrap {
+    width: 100%;
+    height: 80px;
+  }
+
+  .cardTitle {
+    padding: 0 4px 6px;
+    font-size: 12px;
+  }
+
+  .tooltip {
+    display: none;
+  }
+}

@@ -1,50 +1,60 @@
-# 🇦🇪 Emirates Move — UAE Relocation Cost Calculator
+# Integration Guide
 
-**Can you afford to move to the UAE? Find out in 60 seconds.**
+## File placement
 
-A free, interactive calculator that estimates the true monthly cost of relocating to the UAE — covering rent, school fees, groceries, transport, visa costs, and the hidden expenses most people miss.
+Copy these files into your `emiratesmove` project:
 
-🔗 **Live at [emiratesmove.com](https://emiratesmove.com)**
+```
+emiratesmove/
+├── app/
+│   ├── layout.js               ← REPLACE (adds Instrument Serif + DM Sans fonts)
+│   ├── page.js                 ← REPLACE (wraps Calculator in grid with sidebar)
+│   ├── Calculator.jsx          ← NO CHANGES (keep your existing file)
+│   ├── globals.css             ← NO CHANGES (keep your existing file)
+│   └── dubai-vs-abu-dhabi/
+│       ├── page.jsx            ← NEW (article page)
+│       └── page.module.css     ← NEW (article styles)
+├── components/
+│   ├── GuideSidebar.jsx        ← NEW (sidebar component)
+│   └── GuideSidebar.module.css ← NEW (sidebar styles)
+```
 
-## What it does
+## What changed
 
-Users walk through four steps and get a full financial picture:
+### page.js (updated)
+- Imports `GuideSidebar` and wraps both sidebar + calculator in a CSS grid
+- Left column: 280px sidebar (sticky, scrolls with content)
+- Right column: your existing Calculator (unchanged)
+- Mobile (<860px): single column, sidebar moves below calculator
 
-1. **Location** — pick an emirate and neighbourhood (70+ areas across all 7 emirates, each with its own cost multiplier)
-2. **Household** — salary (any currency), housing allowance, bedrooms, spouse, children, school curriculum
-3. **Lifestyle** — cars, grocery style, dining out frequency, gym, domestic help
-4. **Results** — monthly breakdown, food analysis, one-time setup costs, savings rate verdict, and practical tips
+### layout.js (updated)
+- Added Google Fonts link for Instrument Serif (article headings)
+- DM Sans was removed in favor of keeping Source Sans 3 consistent
+- Added 'Dubai vs Abu Dhabi' related keywords to SEO metadata
+- Everything else unchanged
 
-All figures are based on 2025/2026 estimates and can be viewed in 17 currencies.
+### Calculator.jsx — NOT touched
+The calculator component is completely unchanged. The sidebar sits
+alongside it via the grid in page.js.
 
-## Tech stack
+## No next.config.js changes needed
+I used standard `<img>` tags instead of Next.js `<Image>` for the
+Unsplash photos, so you don't need to add image domain config.
 
-- **Framework:** Next.js (App Router)
-- **UI:** React, single-file component with inline styles
-- **Hosting:** Vercel
-- **Domain:** Namecheap (emiratesmove.com)
+When you're ready to optimize, swap to local images in `/public/images/`
+and switch to `<Image>` with proper dimensions.
 
-## Running locally
+## Testing locally
 
 ```bash
-npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+- Homepage: http://localhost:3000 → calculator with sidebar
+- Article: http://localhost:3000/dubai-vs-abu-dhabi → full article
 
-## Project structure
+## Adding more articles later
 
-```
-app/
-  Calculator.jsx   ← main calculator component (all UI + logic)
-  globals.css      ← minimal global resets
-  layout.js        ← metadata, SEO tags, font loading
-  page.js          ← entry point, renders <Calculator />
-public/
-  favicon.ico
-```
-
-## Feedback
-
-Spot something outdated or inaccurate? Email [feedback@emiratesmove.com](mailto:feedback@emiratesmove.com).
+1. Create `app/your-slug/page.jsx` + `page.module.css`
+2. Add entry to the `guides` array in `components/GuideSidebar.jsx`
+3. Deploy
